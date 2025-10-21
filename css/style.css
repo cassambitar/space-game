@@ -1,0 +1,187 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
+body {
+  margin: 0;
+  background: #000;
+  overflow: hidden;
+  font-family: "Press Start 2P", cursive;
+  color: #fff;
+}
+
+#game {
+  position: relative;
+  width: 400px;
+  height: 600px;
+  margin: 40px auto;
+  border: 2px solid #fff;
+  background: radial-gradient(circle at center, #02021a 0%, #000 100%);
+  overflow: hidden;
+}
+
+#score {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+@keyframes piscar {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.estrela {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  animation: piscar linear infinite;
+}
+
+.nave {
+  position: absolute;
+  bottom: 20px;
+  left: 180px;
+  width: 40px;
+  height: 40px;
+  background-image: url("../imagens/01.png");
+  background-size: cover;
+  z-index: 5;
+}
+/* 🌠 Meteoro com rotação */
+.meteoro {
+  position: absolute;
+  background-image: url("../imagens/meteoro.png");
+  background-size: cover;
+  z-index: 4;
+  filter: drop-shadow(0 0 8px orange);
+  animation: girar 2s linear infinite; /* adiciona rotação contínua */
+}
+
+/* 🔁 Animação de rotação */
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tiro {
+  position: absolute;
+  width: 5px;
+  height: 15px;
+  background: yellow;
+  box-shadow: 0 0 8px yellow;
+  border-radius: 2px;
+  z-index: 4;
+}
+
+.inimigo {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background-image: url("../imagens/02.png");
+  background-size: cover;
+  z-index: 4;
+}
+
+/* Explosão */
+@keyframes animar-explosao {
+  to {
+    background-position: -700% 0;
+  }
+}
+.explosao {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background-image: url("../imagens/explosao_final.png");
+  background-size: 800% 100%;
+  animation: animar-explosao 0.3s steps(8) forwards;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* MENU */
+#menu {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, #000015 0%, #000 80%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 10;
+}
+#menu h1 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px #00ffff;
+}
+#startBtn {
+  background: #00ffff;
+  color: #000;
+  border: none;
+  font-family: "Press Start 2P", cursive;
+  padding: 8px 15px;
+  font-size: 10px;
+  cursor: pointer;
+  border-radius: 6px;
+  box-shadow: 0 0 10px #00ffff;
+  transition: 0.2s;
+}
+#startBtn:hover {
+  background: #fff;
+  box-shadow: 0 0 20px #00ffff;
+}
+#controles {
+  margin-top: 30px;
+  font-size: 8px;
+  line-height: 1.5;
+  text-shadow: 0 0 5px #00ffff;
+}
+
+/* GAME OVER */
+#gameOver {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, #200000 0%, #000 80%);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 11;
+}
+#gameOver h1 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px red;
+}
+#finalScore {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #ff4444;
+  text-shadow: 0 0 10px red;
+}
+#menuBtn {
+  background: red;
+  color: #fff;
+  border: none;
+  font-family: "Press Start 2P", cursive;
+  padding: 6px 10px;
+  font-size: 10px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+#menuBtn:hover {
+  background: #fff;
+  color: red;
+}
