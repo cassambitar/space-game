@@ -120,31 +120,110 @@ body {
   text-align: center;
   z-index: 10;
 }
-#menu h1 {
-  font-size: 18px;
-  margin-bottom: 20px;
-  text-shadow: 0 0 10px #00ffff;
+/* MENU */
+#menu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  z-index: 10;
 }
+
+/* Fundo animado com gradiente de pôr do sol */
+#menu .stars-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #1a0234 0%,
+    #511a73 40%,
+    #d55f3d 75%,
+    #f7c67b 100%
+  );
+  background-size: 200% 200%;
+  animation: gradientShift 10s ease-in-out infinite alternate;
+  z-index: 1;
+  overflow: hidden;
+}
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Estrelas animadas */
+#menu .stars-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("https://www.transparenttextures.com/patterns/stardust.png");
+  animation: starsMove 60s linear infinite;
+  opacity: 0.3;
+}
+@keyframes starsMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -1000px 1000px;
+  }
+}
+
+.menu-content {
+  position: relative;
+  text-align: center;
+  color: white;
+  z-index: 2;
+}
+
+/* Título com brilho pulsante e tom heróico */
+#menuTitle {
+  font-size: 18px;
+  color: #ffffff;
+  text-shadow: 0 0 10px #00eaff, 0 0 25px #00eaff, 0 0 60px #0099ff;
+  animation: glowPulse 2s ease-in-out infinite alternate;
+  margin-bottom: 25px;
+  letter-spacing: 2px;
+}
+@keyframes glowPulse {
+  0% {
+    text-shadow: 0 0 8px #00eaff, 0 0 25px #00eaff;
+  }
+  100% {
+    text-shadow: 0 0 20px #00eaff, 0 0 50px #00ffff;
+  }
+}
+
+/* Botão principal com efeito neon */
 #startBtn {
-  background: #00ffff;
+  background: linear-gradient(90deg, #00ffff, #007bff);
   color: #000;
   border: none;
   font-family: "Press Start 2P", cursive;
-  padding: 8px 15px;
+  padding: 10px 20px;
   font-size: 10px;
   cursor: pointer;
-  border-radius: 6px;
-  box-shadow: 0 0 10px #00ffff;
-  transition: 0.2s;
+  border-radius: 8px;
+  box-shadow: 0 0 15px #00eaff;
+  transition: all 0.25s ease-in-out;
 }
 #startBtn:hover {
-  background: #fff;
-  box-shadow: 0 0 20px #00ffff;
+  background: linear-gradient(90deg, #ffffff, #00eaff);
+  box-shadow: 0 0 30px #00eaff, 0 0 60px #00ffff;
+  transform: scale(1.05);
 }
+
+/* Controles */
 #controles {
-  margin-top: 30px;
+  margin-top: 25px;
   font-size: 8px;
-  line-height: 1.5;
+  line-height: 1.6;
+  color: #e0e0e0;
   text-shadow: 0 0 5px #00ffff;
 }
 
@@ -152,36 +231,62 @@ body {
 #gameOver {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, #200000 0%, #000 80%);
   display: none;
   flex-direction: column;
-  justify-content: center;
+  justify-content: center; /* agora o botão e pontuação ficam mais pra baixo */
   align-items: center;
   text-align: center;
   z-index: 11;
+  background-image: url("../imagens/gameover-bg.png");
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 3s ease-in-out;
+  padding-bottom: 80px; /* empurra os elementos pra cima da borda */
 }
-#gameOver h1 {
-  font-size: 18px;
-  margin-bottom: 10px;
-  text-shadow: 0 0 10px red;
+
+#gameOver.mostrar {
+  display: flex;
+  opacity: 1;
 }
+
+/* Botão centralizado, um pouco mais baixo */
+/* Pontuação logo abaixo, em uma única linha */
 #finalScore {
-  font-size: 14px;
-  margin-bottom: 20px;
-  color: #ff4444;
-  text-shadow: 0 0 10px red;
+  position: absolute;
+  top: 69%; /* ~354px — espaçamento confortável abaixo do botão */
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #ffffff;
+  text-shadow: 0 0 8px #ff0000;
+  white-space: nowrap; /* NÃO deixa quebrar em duas linhas */
+  letter-spacing: 1px;
+  margin: 0;
 }
+
 #menuBtn {
-  background: red;
-  color: #fff;
-  border: none;
+  position: absolute;
+  top: 57%; /* altura equilibrada dentro do quadro */
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 0, 0, 0.12);
+  color: #ff3333;
+  border: 2px solid #ff3333;
   font-family: "Press Start 2P", cursive;
-  padding: 6px 10px;
-  font-size: 10px;
+  padding: 14px 42px; /* 🔥 aumentamos a largura para caber o texto */
+  font-size: 11px;
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.45);
+  white-space: nowrap; /* 🚫 impede quebra de linha */
 }
+
 #menuBtn:hover {
-  background: #fff;
-  color: red;
+  background: rgba(255, 0, 0, 0.25);
+  color: #fff;
+  box-shadow: 0 0 25px red, 0 0 50px #ff0000;
 }

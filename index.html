@@ -3,33 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Space Shooter</title>
+    <title>Earth Defenders</title>
 
     <!-- CSS externo -->
     <link rel="stylesheet" href="./css/style.css" />
   </head>
 
   <body>
-    <div id="score">Pontuação: 0</div>
-
+    <!-- Container principal do jogo -->
     <div id="game">
+      <!-- HUD de pontuação -->
+      <div id="score">Pontuação: 0</div>
+
+      <!-- Nave do jogador -->
       <div class="nave" id="nave"></div>
 
-      <!-- MENU -->
+      <!-- MENU PRINCIPAL -->
       <div id="menu">
-        <h1>🚀 SPACE SHOOTER 🚀</h1>
-        <button id="startBtn">Novo Jogo</button>
-        <div id="controles">
-          <p>🕹️ Mover: W, A, S, D ou Setas</p>
-          <p>🔫 Atirar: Barra de Espaço</p>
+        <div class="stars-bg"></div>
+
+        <div class="menu-content">
+          <h1 id="menuTitle">🌎 EARTH DEFENDERS 🌎</h1>
+          <button id="startBtn">Start Game</button>
+
+          <div id="controles">
+            <p>🕹️ Move: W, A, S, D or Arrow Keys</p>
+            <p>🔫 Shoot: Spacebar</p>
+          </div>
         </div>
       </div>
 
       <!-- GAME OVER -->
       <div id="gameOver">
-        <h1>💀 GAME OVER 💀</h1>
-        <p id="finalScore">SUA PONTUAÇÃO: 0</p>
-        <button id="menuBtn">Voltar ao Menu</button>
+        <div class="gameOver-content">
+          <button id="menuBtn">Voltar ao Menu</button>
+          <p id="finalScore">Sua Pontuação: 0</p>
+        </div>
       </div>
     </div>
 

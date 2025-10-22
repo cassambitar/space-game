@@ -85,10 +85,11 @@ function spawnMeteoro() {
   const meteoro = document.createElement("div");
   meteoro.className = "meteoro";
 
-  // tamanho aleatório (30px a 70px)
+  // tamanho aleatório (30px a 70px) e rotação no próprio eixo
   const tamanho = 30 + Math.random() * 40;
   meteoro.style.width = tamanho + "px";
   meteoro.style.height = tamanho + "px";
+  meteoro.style.animationDuration = 1.5 + Math.random() * 2 + "s";
 
   // começa no canto superior direito, fora da tela
   meteoro.style.left = larguraGame + "px";
@@ -272,12 +273,26 @@ function gameOver() {
   running = false;
   if (spawnTimer) clearInterval(spawnTimer);
   cancelAnimationFrame(rafId);
+
+  // Remove inimigos e tiros
   inimigos.forEach((n) => n.remove());
   tiros.forEach((t) => t.remove());
   inimigos = [];
   tiros = [];
+
+  // Mostra pontuação final
   finalScoreEl.textContent = "SUA PONTUAÇÃO: " + score;
-  gameOverScreen.style.display = "flex";
+
+  // Inicia fade out da tela de jogo
+  game.style.transition = "opacity 3s ease";
+  game.style.opacity = "0";
+
+  // Depois do fade, mostra tela de game over
+  setTimeout(() => {
+    game.style.opacity = "1"; // reseta transparência do jogo pra próxima vez
+    gameOverScreen.style.display = "flex";
+    gameOverScreen.classList.add("mostrar");
+  }, 1000); // 1 segundos de fade
 }
 
 // ================== BOTÕES ==================
