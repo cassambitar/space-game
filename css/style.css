@@ -1,5 +1,11 @@
+/* =========================================================
+   EARTH DEFENDERS — STYLE.CSS LIMPO E ORGANIZADO
+   ========================================================= */
+
+/* --- FONTE RETRÔ --- */
 @import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
 
+/* --- CONFIGURAÇÃO GERAL --- */
 body {
   margin: 0;
   background: #000;
@@ -8,6 +14,7 @@ body {
   color: #fff;
 }
 
+/* --- ÁREA PRINCIPAL DO JOGO --- */
 #game {
   position: relative;
   width: 400px;
@@ -18,12 +25,18 @@ body {
   overflow: hidden;
 }
 
+/* --- PONTUAÇÃO (HUD DURANTE O JOGO) --- */
 #score {
   text-align: center;
   margin-top: 10px;
   font-size: 14px;
 }
 
+/* =========================================================
+   EFEITOS E ELEMENTOS DO JOGO
+   ========================================================= */
+
+/* --- ANIMAÇÃO DE PISCAR (ESTRELAS) --- */
 @keyframes piscar {
   0%,
   100% {
@@ -42,6 +55,7 @@ body {
   animation: piscar linear infinite;
 }
 
+/* --- NAVE DO JOGADOR --- */
 .nave {
   position: absolute;
   bottom: 20px;
@@ -52,17 +66,18 @@ body {
   background-size: cover;
   z-index: 5;
 }
-/* 🌠 Meteoro com rotação */
+
+/* --- METEORO --- */
 .meteoro {
   position: absolute;
   background-image: url("../imagens/meteoro.png");
   background-size: cover;
   z-index: 4;
   filter: drop-shadow(0 0 8px orange);
-  animation: girar 2s linear infinite; /* adiciona rotação contínua */
+  animation: girar 2s linear infinite;
 }
 
-/* 🔁 Animação de rotação */
+/* --- ANIMAÇÃO DE ROTAÇÃO DO METEORO --- */
 @keyframes girar {
   from {
     transform: rotate(0deg);
@@ -72,6 +87,7 @@ body {
   }
 }
 
+/* --- TIROS --- */
 .tiro {
   position: absolute;
   width: 5px;
@@ -82,6 +98,7 @@ body {
   z-index: 4;
 }
 
+/* --- INIMIGOS --- */
 .inimigo {
   position: absolute;
   width: 40px;
@@ -91,12 +108,13 @@ body {
   z-index: 4;
 }
 
-/* Explosão */
+/* --- EXPLOSÃO --- */
 @keyframes animar-explosao {
   to {
     background-position: -700% 0;
   }
 }
+
 .explosao {
   position: absolute;
   width: 40px;
@@ -108,132 +126,70 @@ body {
   pointer-events: none;
 }
 
-/* MENU */
+/* =========================================================
+   MENU INICIAL
+   ========================================================= */
+
 #menu {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, #000015 0%, #000 80%);
+  background-image: url("../imagens/menu-inicial-bg.png");
+  background-size: cover;
+  background-position: center;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end; /* conteúdo na parte inferior */
   align-items: center;
   text-align: center;
   z-index: 10;
-}
-/* MENU */
-#menu {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  z-index: 10;
-}
-
-/* Fundo animado com gradiente de pôr do sol */
-#menu .stars-bg {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    #1a0234 0%,
-    #511a73 40%,
-    #d55f3d 75%,
-    #f7c67b 100%
-  );
-  background-size: 200% 200%;
-  animation: gradientShift 10s ease-in-out infinite alternate;
-  z-index: 1;
-  overflow: hidden;
-}
-@keyframes gradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 100% 50%;
-  }
-}
-
-/* Estrelas animadas */
-#menu .stars-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("https://www.transparenttextures.com/patterns/stardust.png");
-  animation: starsMove 60s linear infinite;
-  opacity: 0.3;
-}
-@keyframes starsMove {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: -1000px 1000px;
-  }
 }
 
 .menu-content {
-  position: relative;
-  text-align: center;
-  color: white;
-  z-index: 2;
+  padding: 30px 20px;
+  margin-bottom: 160px; /* 🔧 controla a altura do grupo (botão + controles) */
 }
 
-/* Título com brilho pulsante e tom heróico */
-#menuTitle {
-  font-size: 18px;
-  color: #ffffff;
-  text-shadow: 0 0 10px #00eaff, 0 0 25px #00eaff, 0 0 60px #0099ff;
-  animation: glowPulse 2s ease-in-out infinite alternate;
-  margin-bottom: 25px;
-  letter-spacing: 2px;
-}
-@keyframes glowPulse {
-  0% {
-    text-shadow: 0 0 8px #00eaff, 0 0 25px #00eaff;
-  }
-  100% {
-    text-shadow: 0 0 20px #00eaff, 0 0 50px #00ffff;
-  }
-}
-
-/* Botão principal com efeito neon */
+/* --- BOTÃO "START GAME" --- */
 #startBtn {
-  background: linear-gradient(90deg, #00ffff, #007bff);
-  color: #000;
-  border: none;
+  background: transparent;
+  color: #00bfff;
+  border: 2px solid #00bfff;
   font-family: "Press Start 2P", cursive;
-  padding: 10px 20px;
+  padding: 12px 30px;
   font-size: 10px;
   cursor: pointer;
   border-radius: 8px;
-  box-shadow: 0 0 15px #00eaff;
-  transition: all 0.25s ease-in-out;
+  text-transform: uppercase;
+  box-shadow: 0 0 10px #00bfff;
+  transition: all 0.3s ease;
+  margin-bottom: 25px; /* espaço entre botão e controles */
 }
+
 #startBtn:hover {
-  background: linear-gradient(90deg, #ffffff, #00eaff);
-  box-shadow: 0 0 30px #00eaff, 0 0 60px #00ffff;
+  background: #00bfff;
+  color: #000;
+  box-shadow: 0 0 25px #00ffff, 0 0 50px #0080ff;
   transform: scale(1.05);
 }
 
-/* Controles */
+/* --- TEXTO DOS CONTROLES --- */
 #controles {
-  margin-top: 25px;
-  font-size: 8px;
+  font-size: 9px;
   line-height: 1.6;
-  color: #e0e0e0;
-  text-shadow: 0 0 5px #00ffff;
+  color: #a0c8ff;
+  text-shadow: 0 0 6px #0080ff;
 }
 
-/* GAME OVER */
+/* =========================================================
+   GAME OVER
+   ========================================================= */
+
 #gameOver {
   position: absolute;
   inset: 0;
   display: none;
   flex-direction: column;
-  justify-content: center; /* agora o botão e pontuação ficam mais pra baixo */
+  justify-content: center;
   align-items: center;
   text-align: center;
   z-index: 11;
@@ -242,7 +198,7 @@ body {
   background-position: center;
   opacity: 0;
   transition: opacity 3s ease-in-out;
-  padding-bottom: 80px; /* empurra os elementos pra cima da borda */
+  padding-bottom: 80px;
 }
 
 #gameOver.mostrar {
@@ -250,31 +206,17 @@ body {
   opacity: 1;
 }
 
-/* Botão centralizado, um pouco mais baixo */
-/* Pontuação logo abaixo, em uma única linha */
-#finalScore {
-  position: absolute;
-  top: 69%; /* ~354px — espaçamento confortável abaixo do botão */
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 12px;
-  color: #ffffff;
-  text-shadow: 0 0 8px #ff0000;
-  white-space: nowrap; /* NÃO deixa quebrar em duas linhas */
-  letter-spacing: 1px;
-  margin: 0;
-}
-
+/* --- BOTÃO "VOLTAR AO MENU" --- */
 #menuBtn {
   position: absolute;
-  top: 57%; /* altura equilibrada dentro do quadro */
+  top: 57%;
   left: 50%;
   transform: translateX(-50%);
   background: rgba(255, 0, 0, 0.12);
   color: #ff3333;
   border: 2px solid #ff3333;
   font-family: "Press Start 2P", cursive;
-  padding: 14px 42px; /* 🔥 aumentamos a largura para caber o texto */
+  padding: 14px 42px;
   font-size: 11px;
   cursor: pointer;
   border-radius: 10px;
@@ -282,11 +224,25 @@ body {
   letter-spacing: 1px;
   transition: all 0.25s ease;
   box-shadow: 0 0 10px rgba(255, 0, 0, 0.45);
-  white-space: nowrap; /* 🚫 impede quebra de linha */
+  white-space: nowrap;
 }
 
 #menuBtn:hover {
   background: rgba(255, 0, 0, 0.25);
   color: #fff;
   box-shadow: 0 0 25px red, 0 0 50px #ff0000;
+}
+
+/* --- PONTUAÇÃO FINAL --- */
+#finalScore {
+  position: absolute;
+  top: 69%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #ffffff;
+  text-shadow: 0 0 8px #ff0000;
+  white-space: nowrap;
+  letter-spacing: 1px;
+  margin: 0;
 }
